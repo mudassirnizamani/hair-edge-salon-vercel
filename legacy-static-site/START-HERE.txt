@@ -1,0 +1,35 @@
+=================================================================
+HAIR EDGE SALON (I-10) — VERCEL + GEMINI AI UPGRADE (v2)
+=================================================================
+
+Everything is already wired together for Vercel:
+- index.html    (Full Hair Edge Salon I-10 website + WhatsApp booking + AI Stylist UI)
+- api/chat.js   (Secure Vercel backend using @google/genai + Gemini 4 Hydrogen)
+- package.json  (Automatically installs @google/genai on Vercel)
+
+DEPLOY LIVE IN 3 MINUTES (ZERO CODING):
+-----------------------------------------------------------------
+1. ROTATE YOUR API KEY FIRST (Important for security):
+   - Go to https://aistudio.google.com/apikey
+   - Delete the key you pasted in chat earlier.
+   - Click "Create API key" to generate a fresh private AQ... key and copy it.
+
+2. UPLOAD TO GITHUB:
+   - Go to https://github.com -> "+" -> New repository -> name it "hair-edge-salon" -> Create.
+   - Click "uploading an existing file".
+   - Unzip this folder first, then drag ALL items from inside "hair-edge-salon-vercel"
+     (index.html, package.json, and the api folder) into GitHub -> Click "Commit changes".
+
+3. DEPLOY FREE ON VERCEL:
+   - Go to https://vercel.com and sign in with GitHub.
+   - Click "Add New..." -> "Project" -> Import "hair-edge-salon".
+   - Open "Environment Variables" before clicking Deploy:
+       Key:   GEMINI_API_KEY
+       Value: (paste your FRESH AQ... key here)
+     Click "Add".
+   - Click "Deploy"!
+
+4. TEST IT LIVE:
+   - Open your live .vercel.app link.
+   - Tap the gold AI Stylist button at the bottom-right and ask a question
+     in English or Roman Urdu — the status badge will switch to "Gemini AI Live"!

@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hair Edge Salon — Sector I-10, Islamabad | Luxury Grooming & Dulha Studio</title>
+  <meta name="description" content="Hair Edge Salon in Sector I-10, Islamabad. Precision fades, royal beard sculpting, keratin treatments, VIP Dulha packages, and instant WhatsApp booking with AI Hair Stylist." />
+  <meta property="og:title" content="Hair Edge Salon — Sector I-10, Islamabad" />
+  <meta property="og:description" content="Book precision fades, beard sculpting & VIP Dulha grooming packages online in seconds." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090b',
+            charcoal: '#121216',
+            panel: '#18181f',
+            gold: {
+              300: '#f5df96',
+              400: '#e8c45f',
+              500: '#d4af37',
+              600: '#b38d22',
+            }
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #f5df96 0%, #d4af37 50%, #a67c1e 100%);
+    }
+    .gold-text {
+      background: linear-gradient(135deg, #f9e6a8 0%, #d4af37 55%, #b88c24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass {
+      background: rgba(18, 18, 22, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+    }
+    .service-card {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+    .service-card.selected {
+      border-color: #d4af37;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.18);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.10) 0%, rgba(24, 24, 31, 0.96) 100%);
+    }
+    .chat-scroll::-webkit-scrollbar { width: 5px; }
+    .chat-scroll::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.35); border-radius: 99px; }
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+    }
+    .pulse-gold { animation: pulseGold 2.4s infinite; }
+    .typing-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #d4af37;
+      animation: bounceDot 1.2s infinite ease-in-out both;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: scale(0.5); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-obsidian">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-40 glass border-b border-gold-500/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center text-obsidian font-serif font-extrabold text-xl shadow-lg">
+          HE
+        </div>
+        <div>
+          <span class="font-serif text-lg sm:text-xl font-bold tracking-wide text-white block leading-none">HAIR EDGE</span>
+          <span class="text-[10px] uppercase tracking-[0.25em] text-gold-400">Salon • Sector I-10</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300">
+        <a href="#services" class="hover:text-gold-400 transition">Services &amp; Rates</a>
+        <a href="#lookbook" class="hover:text-gold-400 transition">Face-Shape Guide</a>
+        <a href="#barbers" class="hover:text-gold-400 transition">Master Stylists</a>
+        <a href="#dulha" class="hover:text-gold-400 transition">Dulha VIP</a>
+        <a href="#location" class="hover:text-gold-400 transition">I-10 Location</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="openChat()" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-gold-500/40 text-gold-300 text-xs font-semibold hover:bg-gold-500/10 transition">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> AI Stylist
+        </button>
+        <button onclick="openBookingModal()" class="gold-gradient text-obsidian font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full shadow-lg hover:brightness-110 transition flex items-center gap-2">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>Book Chair</span>
+          <span id="nav-count-badge" class="hidden bg-obsidian text-gold-400 text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(212,175,55,0.16),_transparent_55%)] pointer-events-none"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(212,175,55,0.08),_transparent_50%)] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-300 text-xs font-semibold tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Open Today • Sector I-10 Markaz, Islamabad • 11:00 AM – 11:00 PM
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] text-white">
+          Sharp Fades.<br />
+          Royal Beards.<br />
+          <span class="gold-text">I-10's Signature Grooming Studio.</span>
+        </h1>
+
+        <p class="text-zinc-400 text-base sm:text-lg max-w-xl leading-relaxed">
+          Precision haircuts, hot-towel beard sculpting, keratin &amp; glass-skin facials, and VIP Dulha grooming—book your favorite stylist in 30 seconds or ask our AI Hair Stylist for the best cut for your face shape.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+          <a href="#services" class="gold-gradient text-obsidian font-bold px-7 py-3.5 rounded-full shadow-xl hover:brightness-110 transition flex items-center gap-2.5 text-sm sm:text-base">
+            <span>Build Your Booking</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <button onclick="openChat()" class="px-6 py-3.5 rounded-full bg-panel border border-gold-500/40 text-gold-300 font-semibold hover:bg-gold-500/10 transition flex items-center gap-2.5 text-sm sm:text-base">
+            <i class="fa-solid fa-sparkles"></i>
+            <span>Ask AI Hair Stylist</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-zinc-800/80 max-w-lg">
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold gold-text">4.9★</p>
+            <p class="text-xs text-zinc-400 mt-0.5">Google Rated in I-10</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-white">100%</p>
+            <p class="text-xs text-zinc-400 mt-0.5">Sterilized Tools</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-white">30 Sec</p>
+            <p class="text-xs text-zinc-400 mt-0.5">WhatsApp Confirmation</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual Card -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-3xl overflow-hidden border border-gold-500/25 shadow-2xl bg-charcoal">
+          <img
+            src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1000&q=80"
+            alt="Hair Edge Salon luxury barber chair and precision fade"
+            class="w-full h-[420px] sm:h-[470px] object-cover opacity-85"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent"></div>
+          <div class="absolute bottom-0 inset-x-0 p-6">
+            <div class="glass rounded-2xl p-4 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-gold-400 font-semibold">Most Booked This Week</p>
+                <p class="text-white font-bold text-base mt-0.5">Executive Fade + Beard Sculpt</p>
+                <p class="text-xs text-zinc-400">45 mins • Includes hot towel &amp; styling</p>
+              </div>
+              <button onclick="quickSelectCombo()" class="shrink-0 gold-gradient text-obsidian font-bold text-xs px-4 py-2.5 rounded-xl hover:brightness-110 transition">
+                PKR 1,800<br/><span class="text-[10px] font-semibold">Book Now</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Services & Rate Card -->
+  <section id="services" class="py-20 bg-charcoal/70 border-y border-zinc-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">Transparent 2026 Menu</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Select Your Services</h2>
+          <p class="text-zinc-400 text-sm sm:text-base mt-2 max-w-xl">Tap any service below to build your appointment. Your total PKR bill and estimated time update automatically.</p>
+        </div>
+
+        <!-- Category Filters -->
+        <div id="category-filters" class="flex flex-wrap gap-2">
+          <button data-cat="all" class="cat-btn active px-4 py-2 rounded-full text-xs font-semibold gold-gradient text-obsidian">All</button>
+          <button data-cat="hair" class="cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-panel text-zinc-300 border border-zinc-800 hover:border-gold-500/40">Haircuts &amp; Fades</button>
+          <button data-cat="beard" class="cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-panel text-zinc-300 border border-zinc-800 hover:border-gold-500/40">Beard &amp; Shave</button>
+          <button data-cat="skin" class="cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-panel text-zinc-300 border border-zinc-800 hover:border-gold-500/40">Facials &amp; Care</button>
+          <button data-cat="dulha" class="cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-panel text-zinc-300 border border-zinc-800 hover:border-gold-500/40">Dulha Packages</button>
+        </div>
+      </div>
+
+      <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- Face-Shape Interactive Lookbook -->
+  <section id="lookbook" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">Style Consultation</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Not Sure What Cut Suits You?</h2>
+        <p class="text-zinc-400 text-sm sm:text-base mt-2">Pick your face shape for an instant stylist recommendation—or chat live with our AI Hair Stylist below.</p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3 mb-8" id="face-shape-tabs">
+        <button onclick="selectFaceShape('oval')" data-shape="oval" class="shape-btn px-5 py-2.5 rounded-full text-sm font-semibold gold-gradient text-obsidian">Oval Face</button>
+        <button onclick="selectFaceShape('round')" data-shape="round" class="shape-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-panel text-zinc-300 border border-zinc-800 hover:border-gold-500/40">Round Face</button>
+        <button onclick="selectFaceShape('square')" data-shape="square" class="shape-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-panel text-zinc-300 border border-zinc-800 hover:border-gold-500/40">Square Jaw</button>
+        <button onclick="selectFaceShape('diamond')" data-shape="diamond" class="shape-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-panel text-zinc-300 border border-zinc-800 hover:border-gold-500/40">Diamond / Long</button>
+      </div>
+
+      <div id="face-shape-card" class="glass rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto grid md:grid-cols-12 gap-8 items-center"></div>
+    </div>
+  </section>
+
+  <!-- Master Barbers -->
+  <section id="barbers" class="py-20 bg-charcoal/70 border-y border-zinc-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">The Craft</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Choose Your Master Stylist</h2>
+        <p class="text-zinc-400 text-sm sm:text-base mt-2">Reserve directly with your preferred specialist—no endless waiting room queues.</p>
+      </div>
+
+      <div id="barbers-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- VIP Dulha Spotlight -->
+  <section id="dulha" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl p-8 sm:p-12 border border-gold-500/35 bg-gradient-to-br from-panel via-charcoal to-obsidian relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+        <div class="grid lg:grid-cols-12 gap-8 items-center relative z-10">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-gold-500/15 border border-gold-500/35 text-gold-300 text-xs font-semibold uppercase tracking-wider">Wedding Season Exclusive</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Royal Dulha &amp; Barat Grooming</h2>
+            <p class="text-zinc-300 text-sm sm:text-base leading-relaxed">
+              Camera-ready grooming tailored for Mehndi, Barat, and Walima lighting. Includes precision haircut, royal beard line-up, Janssen / Hydra deep-cleanse facial, manicure, hair styling, and subtle natural skin prep—never cakey.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="selectAndBookService('dulha-royal')" class="gold-gradient text-obsidian font-bold px-6 py-3 rounded-full text-sm hover:brightness-110 transition">
+                Book Royal Dulha (PKR 8,500)
+              </button>
+              <button onclick="selectAndBookService('dulha-3day')" class="px-6 py-3 rounded-full border border-gold-500/40 text-gold-300 font-semibold text-sm hover:bg-gold-500/10 transition">
+                3-Event Complete Package (PKR 18,000)
+              </button>
+            </div>
+          </div>
+          <div class="lg:col-span-5 grid grid-cols-2 gap-3 text-sm">
+            <div class="glass rounded-2xl p-4">
+              <i class="fa-solid fa-crown text-gold-400 text-lg mb-2"></i>
+              <p class="font-semibold text-white">VIP Private Chair</p>
+              <p class="text-xs text-zinc-400 mt-1">Zero rush &amp; priority booking slots.</p>
+            </div>
+            <div class="glass rounded-2xl p-4">
+              <i class="fa-solid fa-camera text-gold-400 text-lg mb-2"></i>
+              <p class="font-semibold text-white">HD Camera Finish</p>
+              <p class="text-xs text-zinc-400 mt-1">Natural matte prep built for wedding flashes.</p>
+            </div>
+            <div class="glass rounded-2xl p-4">
+              <i class="fa-solid fa-users text-gold-400 text-lg mb-2"></i>
+              <p class="font-semibold text-white">Groom Squad Deals</p>
+              <p class="text-xs text-zinc-400 mt-1">15% off when brothers/friends book together.</p>
+            </div>
+            <div class="glass rounded-2xl p-4">
+              <i class="fa-solid fa-spa text-gold-400 text-lg mb-2"></i>
+              <p class="font-semibold text-white">Imported Products</p>
+              <p class="text-xs text-zinc-400 mt-1">Genuine Janssen, L'Oréal &amp; Wahl Pro gear.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Footer -->
+  <section id="location" class="py-16 bg-charcoal border-t border-zinc-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center text-obsidian font-serif font-extrabold text-xl">HE</div>
+          <div>
+            <p class="font-serif text-lg font-bold text-white leading-none">HAIR EDGE SALON</p>
+            <p class="text-[10px] uppercase tracking-[0.25em] text-gold-400 mt-1">Sector I-10, Islamabad</p>
+          </div>
+        </div>
+        <p class="text-sm text-zinc-400 leading-relaxed">
+          Precision grooming, skin care, and royal Dulha packages in the heart of Sector I-10, Islamabad. Walk-ins welcome; WhatsApp reservations receive priority seating.
+        </p>
+      </div>
+
+      <div class="space-y-2.5 text-sm">
+        <p class="text-gold-400 font-semibold uppercase tracking-wider text-xs mb-3">Visit &amp; Timings</p>
+        <p class="text-zinc-300"><i class="fa-solid fa-location-dot text-gold-400 w-5"></i> Sector I-10 Markaz, Islamabad</p>
+        <p class="text-zinc-300"><i class="fa-regular fa-clock text-gold-400 w-5"></i> Daily: 11:00 AM – 11:00 PM (Fri break 1–2:30 PM)</p>
+        <p class="text-zinc-300"><i class="fa-brands fa-whatsapp text-emerald-400 w-5"></i> <a href="https://wa.me/923255915876" target="_blank" class="hover:text-gold-400 transition">0325-5915876</a></p>
+      </div>
+
+      <div class="space-y-3">
+        <p class="text-gold-400 font-semibold uppercase tracking-wider text-xs">Quick Actions</p>
+        <div class="flex flex-wrap gap-2.5">
+          <a href="https://www.google.com/maps/search/Hair+Edge+Salon+I-10+Islamabad" target="_blank" class="px-4 py-2.5 rounded-xl bg-panel border border-zinc-800 hover:border-gold-500/40 text-xs font-semibold text-zinc-200 inline-flex items-center gap-2">
+            <i class="fa-solid fa-map-location-dot text-gold-400"></i> Google Maps Directions
+          </a>
+          <a href="https://wa.me/923255915876?text=Assalam%20o%20Alaikum%20Hair%20Edge%20Salon!%20I%20want%20to%20book%20an%20appointment." target="_blank" class="px-4 py-2.5 rounded-xl bg-emerald-600/20 border border-emerald-500/40 hover:bg-emerald-600/30 text-xs font-semibold text-emerald-300 inline-flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp Reception
+          </a>
+        </div>
+        <p class="text-[11px] text-zinc-500 pt-2">© 2026 Hair Edge Salon I-10. All rights reserved.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Bottom Selection Bar -->
+  <div id="selection-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-2xl hidden">
+    <div class="glass rounded-2xl px-4 sm:px-6 py-3.5 shadow-2xl border border-gold-500/40 flex items-center justify-between gap-4">
+      <div>
+        <p class="text-xs text-gold-400 font-semibold"><span id="bar-count">0</span> service(s) selected • <span id="bar-duration">0</span> mins</p>
+        <p class="text-white font-bold text-base sm:text-lg">Total: PKR <span id="bar-total">0</span></p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="clearSelections()" class="px-3 py-2 rounded-xl text-xs text-zinc-400 hover:text-white transition">Clear</button>
+        <button onclick="openBookingModal()" class="gold-gradient text-obsidian font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-lg hover:brightness-110 transition">
+          Confirm Slot <i class="fa-solid fa-arrow-right ml-1"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Modal + VIP Digital Pass -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-charcoal border border-gold-500/30 rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 relative shadow-2xl">
+      <button onclick="closeBookingModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-panel text-zinc-400 hover:text-white flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Form View -->
+      <div id="booking-form-view">
+        <span class="text-[11px] uppercase tracking-[0.22em] text-gold-400 font-semibold">VIP Reservation</span>
+        <h3 class="font-serif text-2xl font-bold text-white mt-1">Lock Your Chair</h3>
+        <p class="text-xs text-zinc-400 mt-1">Your details will open directly in Hair Edge WhatsApp reception for instant confirmation.</p>
+
+        <div id="modal-selected-list" class="mt-4 p-3.5 rounded-2xl bg-panel border border-zinc-800 text-xs space-y-1.5"></div>
+
+        <form id="booking-form" onsubmit="submitBooking(event)" class="mt-4 space-y-3.5">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-zinc-400 block mb-1">Your Name *</label>
+              <input id="client-name" type="text" required placeholder="e.g. Hamza Ali" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-800 focus:border-gold-500 outline-none text-sm text-white" />
+            </div>
+            <div>
+              <label class="text-xs text-zinc-400 block mb-1">Phone Number *</label>
+              <input id="client-phone" type="tel" required placeholder="03XX-XXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-800 focus:border-gold-500 outline-none text-sm text-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-zinc-400 block mb-1">Preferred Stylist</label>
+              <select id="client-barber" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-800 focus:border-gold-500 outline-none text-sm text-white">
+                <option value="Any Available Master Stylist">Any Available Stylist</option>
+                <option value="Master Ali (Fade Specialist)">Master Ali — Fades</option>
+                <option value="Ustad Bilal (Beard & Dulha)">Ustad Bilal — Beard &amp; Dulha</option>
+                <option value="Stylist Hamza (Modern Cuts)">Stylist Hamza — Modern Cuts</option>
+                <option value="Usman (Skin & Keratin)">Usman — Skin &amp; Keratin</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-zinc-400 block mb-1">Preferred Date *</label>
+              <input id="client-date" type="date" required class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-800 focus:border-gold-500 outline-none text-sm text-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs text-zinc-400 block mb-1.5">Preferred Time Slot *</label>
+            <div id="time-slots" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+          </div>
+
+          <div>
+            <label class="text-xs text-zinc-400 block mb-1">Style Notes (Optional)</label>
+            <input id="client-notes" type="text" placeholder="e.g. Mid skin fade, keep top textured" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-800 focus:border-gold-500 outline-none text-sm text-white" />
+          </div>
+
+          <button type="submit" class="w-full gold-gradient text-obsidian font-bold py-3.5 rounded-xl shadow-lg hover:brightness-110 transition flex items-center justify-center gap-2 text-sm">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>Generate VIP Pass &amp; Send on WhatsApp</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- VIP Digital Pass View -->
+      <div id="vip-pass-view" class="hidden text-center space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-2xl gold-gradient text-obsidian flex items-center justify-center text-2xl shadow-lg">
+          <i class="fa-solid fa-crown"></i>
+        </div>
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.25em] text-gold-400 font-semibold">VIP Digital Appointment Pass</span>
+          <h3 class="font-serif text-2xl font-bold text-white mt-1" id="pass-code">HE-0000</h3>
+        </div>
+        <div id="pass-details" class="text-left bg-obsidian border border-gold-500/30 rounded-2xl p-4 text-xs space-y-2 text-zinc-300"></div>
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+          <a id="pass-wa-link" href="#" target="_blank" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl text-sm flex items-center justify-center gap-2 transition">
+            <i class="fa-brands fa-whatsapp text-lg"></i> Open WhatsApp Now
+          </a>
+          <button onclick="copyBookingSummary()" class="px-4 py-3 rounded-xl bg-panel border border-zinc-700 hover:border-gold-500/50 text-xs font-semibold text-zinc-200 transition">
+            <i class="fa-regular fa-copy mr-1"></i> Copy Text
+          </button>
+        </div>
+        <p id="copy-feedback" class="text-xs text-emerald-400 hidden">Copied! Paste into WhatsApp 0325-5915876.</p>
+        <button onclick="resetBookingModal()" class="text-xs text-zinc-400 hover:text-gold-400 underline">Edit Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating AI Stylist Trigger -->
+  <button id="chat-fab" onclick="toggleChat()" aria-label="Open AI Hair Stylist" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full gold-gradient text-obsidian shadow-2xl flex items-center justify-center text-xl pulse-gold hover:scale-105 transition">
+    <i class="fa-solid fa-wand-magic-sparkles"></i>
+  </button>
+
+  <!-- AI Hair Stylist Chat Drawer -->
+  <div id="chat-widget" class="fixed bottom-22 right-4 sm:right-6 z-50 w-[92vw] max-w-sm hidden flex-col bg-charcoal border border-gold-500/35 rounded-3xl shadow-2xl overflow-hidden" style="height: 520px; bottom: 84px;">
+    <!-- Header -->
+    <div class="px-4 py-3.5 bg-panel border-b border-gold-500/20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full gold-gradient text-obsidian flex items-center justify-center font-bold">
+          <i class="fa-solid fa-scissors"></i>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-white leading-tight">Hair Edge AI Stylist</p>
+          <p id="ai-mode-badge" class="text-[11px] text-emerald-400 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> English &amp; Roman Urdu
+          </p>
+        </div>
+      </div>
+      <button onclick="toggleChat()" class="w-8 h-8 rounded-full hover:bg-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Messages -->
+    <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 chat-scroll text-sm">
+      <div class="flex gap-2.5">
+        <div class="w-7 h-7 shrink-0 rounded-full gold-gradient text-obsidian flex items-center justify-center text-xs"><i class="fa-solid fa-sparkles"></i></div>
+        <div class="bg-panel border border-zinc-800 rounded-2xl rounded-tl-none px-3.5 py-2.5 text-zinc-200 text-xs leading-relaxed">
+          Assalam-o-Alaikum! Welcome to <strong>Hair Edge Salon I-10</strong>. Ask me in English or Roman Urdu about fades for your face shape, PKR prices, Dulha packages, or timings!
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Chips -->
+    <div class="px-3 py-2 bg-obsidian/70 border-t border-zinc-800/80 flex gap-1.5 overflow-x-auto no-scrollbar">
+      <button onclick="sendQuickPrompt('Round face ke liye best fade kaunsa hai?')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-panel border border-gold-500/30 text-gold-300 hover:bg-gold-500/15">Round face cut?</button>
+      <button onclick="sendQuickPrompt('Dulha package rates kya hain?')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-panel border border-gold-500/30 text-gold-300 hover:bg-gold-500/15">Dulha rates?</button>
+      <button onclick="sendQuickPrompt('Haircut + beard price & timing?')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-panel border border-gold-500/30 text-gold-300 hover:bg-gold-500/15">Prices &amp; timing</button>
+    </div>
+
+    <!-- Input -->
+    <form onsubmit="handleChatSubmit(event)" class="p-3 bg-panel border-t border-zinc-800 flex items-center gap-2">
+      <input id="chat-input" type="text" placeholder="Ask about cuts, rates, Dulha..." autocomplete="off" class="flex-1 bg-obsidian border border-zinc-800 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none" />
+      <button type="submit" id="chat-send-btn" class="w-10 h-10 rounded-xl gold-gradient text-obsidian flex items-center justify-center hover:brightness-110 transition">
+        <i class="fa-solid fa-paper-plane text-xs"></i>
+      </button>
+    </form>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION (Edit your cousin's salon WhatsApp number here if needed)
+    // =========================================================================
+    const SALON_WHATSAPP = "923255915876"; // Format: 92 + number without leading 0
+    const SALON_DISPLAY_PHONE = "0325-5915876";
+
+    const SERVICES = [
+      { id: "sig-fade", name: "Signature Skin / Taper Fade", cat: "hair", price: 1000, mins: 30, tag: "Popular", desc: "Precision fade, scissor texture on top, neck razor finish & blow-dry styling." },
+      { id: "exec-combo", name: "Executive Fade + Beard Sculpt", cat: "hair", price: 1800, mins: 45, tag: "Best Value", desc: "Complete haircut, sharp beard line-up, hot-towel steam & matte clay finish." },
+      { id: "classic-cut", name: "Classic Executive Haircut", cat: "hair", price: 800, mins: 25, tag: "", desc: "Clean scissor or clipper cut tailored for office & formal looks." },
+      { id: "royal-beard", name: "Royal Hot-Towel Beard Sculpt", cat: "beard", price: 700, mins: 25, tag: "Favorite", desc: "Precision cheek & jawline razor work, steam towel, beard balm & oil massage." },
+      { id: "clean-shave", name: "Luxury Wet Shave & Ice Globes", cat: "beard", price: 650, mins: 20, tag: "", desc: "Rich lather shave followed by soothing aftershave & cooling pore closure." },
+      { id: "keratin", name: "Pro Keratin / Protein Smoothening", cat: "hair", price: 4500, mins: 90, tag: "Frizz Free", desc: "Long-lasting frizz control and natural shine for wavy or rough hair." },
+      { id: "janssen-facial", name: "Janssen Deep Glow Facial", cat: "skin", price: 3200, mins: 50, tag: "Glowing Skin", desc: "Deep pore cleansing, blackhead extraction, vitamin mask & relaxing massage." },
+      { id: "hydra-facial", name: "Hydra Glass-Skin Facial", cat: "skin", price: 4500, mins: 60, tag: "Premium", desc: "Multi-step vortex exfoliation, serum infusion & instant photo-ready glow." },
+      { id: "charcoal-clean", name: "Express Charcoal Cleanup & Scrub", cat: "skin", price: 1500, mins: 30, tag: "", desc: "Removes Islamabad dust, oil build-up & blackheads fast before an event." },
+      { id: "dulha-royal", name: "Royal Dulha Single-Day Package", cat: "dulha", price: 8500, mins: 120, tag: "Barat Ready", desc: "Signature cut, royal beard, Janssen facial, manicure, styling & HD natural skin prep." },
+      { id: "dulha-3day", name: "3-Event Complete Dulha VIP", cat: "dulha", price: 18000, mins: 180, tag: "All 3 Events", desc: "Full grooming & styling across Mehndi, Barat & Walima with Hydra Facial included." },
+      { id: "groom-squad", name: "Brothers / Groom Squad Deal (3 Men)", cat: "dulha", price: 4800, mins: 90, tag: "Save 15%", desc: "Executive Fade + Beard Sculpt + Express Glow Polish for 3 guests together." }
+    ];
+
+    const BARBERS = [
+      { name: "Master Ali", role: "Lead Fade & Scissor Artist", exp: "9+ Years", specialty: "Skin Fades, Crop & Textured Cuts", img: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80", optionVal: "Master Ali (Fade Specialist)" },
+      { name: "Ustad Bilal", role: "Dulha & Beard Master", exp: "11+ Years", specialty: "Royal Beards, Wedding Grooming", img: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80", optionVal: "Ustad Bilal (Beard & Dulha)" },
+      { name: "Stylist Hamza", role: "Modern Styling Specialist", exp: "6+ Years", specialty: "Middle Part, Wolf Cut & Styling", img: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80", optionVal: "Stylist Hamza (Modern Cuts)" },
+      { name: "Usman", role: "Skin & Hair Care Expert", exp: "7+ Years", specialty: "Hydra Facials, Keratin & Protein", img: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=600&q=80", optionVal: "Usman (Skin & Keratin)" }
+    ];
+
+    const FACE_SHAPES = {
+      oval: {
+        title: "Oval Face — Versatile Classic",
+        cuts: "Mid Taper Fade, Textured Quiff, or Classic Side Part",
+        beard: "Light stubble or short boxed beard keeps proportions sharp.",
+        tip: "Avoid heavy flat bangs that hide your forehead; keep light volume on top.",
+        recService: "sig-fade",
+        img: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=80"
+      },
+      round: {
+        title: "Round Face — Add Height & Angles",
+        cuts: "High Skin Fade with Textured Pompadour or Faux Hawk",
+        beard: "Angular boxed beard (shorter on cheeks, slightly longer at chin) slims the face.",
+        tip: "Keep the sides tight and faded high to visually elongate your face.",
+        recService: "exec-combo",
+        img: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=80"
+      },
+      square: {
+        title: "Square Jaw — Strong & Masculine",
+        cuts: "Buzz Cut with Mid Drop Fade, Crew Cut, or Slick Back",
+        beard: "Clean heavy stubble highlights a strong jawline without adding bulk.",
+        tip: "Sharp temple tapers accentuate natural bone structure cleanly.",
+        recService: "sig-fade",
+        img: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=80"
+      },
+      diamond: {
+        title: "Diamond / Long Face — Balance Cheekbones",
+        cuts: "Textured French Crop, Messy Fringe, or Low Taper with Medium Top",
+        beard: "Fuller medium beard adds width to the chin and softens sharp angles.",
+        tip: "Avoid super high fades with tall tops; go for a low taper with natural texture.",
+        recService: "exec-combo",
+        img: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=700&q=80"
+      }
+    };
+
+    const TIME_SLOTS = ["11:30 AM", "12:30 PM", "02:30 PM", "04:00 PM", "05:30 PM", "07:00 PM", "08:30 PM", "09:45 PM"];
+
+    let selectedIds = new Set();
+    let activeCategory = "all";
+    let selectedTimeSlot = "07:00 PM";
+    let lastBookingText = "";
+    let chatHistory = [];
+
+    // =========================================================================
+    // RENDER SERVICES
+    // =========================================================================
+    function renderServices() {
+      const grid = document.getElementById("services-grid");
+      const filtered = activeCategory === "all" ? SERVICES : SERVICES.filter(s => s.cat === activeCategory);
+      grid.innerHTML = filtered.map(s => {
+        const isSel = selectedIds.has(s.id);
+        return `
+          <div onclick="toggleService('${s.id}')" class="service-card cursor-pointer rounded-2xl p-5 bg-panel border ${isSel ? 'selected' : 'border-zinc-800/90'} flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-bold text-white text-base leading-snug">${s.name}</h3>
+                ${s.tag ? `<span class="shrink-0 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gold-500/15 text-gold-300 border border-gold-500/30">${s.tag}</span>` : ''}
+              </div>
+              <p class="text-xs text-zinc-400 mt-2 leading-relaxed">${s.desc}</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80">
+              <div>
+                <p class="text-gold-400 font-bold text-lg leading-none">PKR ${s.price.toLocaleString()}</p>
+                <p class="text-[11px] text-zinc-500 mt-1"><i class="fa-regular fa-clock mr-1"></i>${s.mins} mins</p>
+              </div>
+              <span class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${isSel ? 'gold-gradient text-obsidian' : 'bg-obsidian text-zinc-300 border border-zinc-700'}">
+                ${isSel ? '<i class="fa-solid fa-check mr-1"></i>Selected' : '+ Add'}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleService(id) {
+      if (selectedIds.has(id)) selectedIds.delete(id);
+      else selectedIds.add(id);
+      renderServices();
+      updateSelectionBar();
+    }
+
+    function selectAndBookService(id) {
+      selectedIds.add(id);
+      renderServices();
+      updateSelectionBar();
+      openBookingModal();
+    }
+
+    function quickSelectCombo() {
+      selectedIds.clear();
+      selectedIds.add("exec-combo");
+      renderServices();
+      updateSelectionBar();
+      openBookingModal();
+    }
+
+    function clearSelections() {
+      selectedIds.clear();
+      renderServices();
+      updateSelectionBar();
+    }
+
+    function updateSelectionBar() {
+      const items = SERVICES.filter(s => selectedIds.has(s.id));
+      const total = items.reduce((a, b) => a + b.price, 0);
+      const mins = items.reduce((a, b) => a + b.mins, 0);
+      const bar = document.getElementById("selection-bar");
+      const badge = document.getElementById("nav-count-badge");
+
+      if (items.length > 0) {
+        bar.classList.remove("hidden");
+        badge.classList.remove("hidden");
+        badge.textContent = items.length;
+        document.getElementById("bar-count").textContent = items.length;
+        document.getElementById("bar-duration").textContent = mins;
+        document.getElementById("bar-total").textContent = total.toLocaleString();
+      } else {
+        bar.classList.add("hidden");
+        badge.classList.add("hidden");
+      }
+    }
+
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.cat;
+        document.querySelectorAll(".cat-btn").forEach(b => {
+          b.className = "cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-panel text-zinc-300 border border-zinc-800 hover:border-gold-500/40";
+        });
+        btn.className = "cat-btn active px-4 py-2 rounded-full text-xs font-semibold gold-gradient text-obsidian";
+        renderServices();
+      });
+    });
+
+    // =========================================================================
+    // FACE SHAPE GUIDE
+    // =========================================================================
+    function selectFaceShape(shapeKey) {
+      const data = FACE_SHAPES[shapeKey];
+      document.querySelectorAll(".shape-btn").forEach(b => {
+        const active = b.dataset.shape === shapeKey;
+        b.className = active
+          ? "shape-btn px-5 py-2.5 rounded-full text-sm font-semibold gold-gradient text-obsidian"
+          : "shape-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-panel text-zinc-300 border border-zinc-800 hover:border-gold-500/40";
+      });
+      document.getElementById("face-shape-card").innerHTML = `
+        <div class="md:col-span-5">
+          <img src="${data.img}" alt="${data.title}" class="w-full h-64 object-cover rounded-2xl border border-gold-500/25" />
+        </div>
+        <div class="md:col-span-7 space-y-3.5">
+          <h3 class="font-serif text-2xl font-bold text-white">${data.title}</h3>
+          <div class="space-y-2 text-sm text-zinc-300">
+            <p><strong class="text-gold-400">Recommended Haircuts:</strong> ${data.cuts}</p>
+            <p><strong class="text-gold-400">Best Beard Pairing:</strong> ${data.beard}</p>
+            <p><strong class="text-gold-400">Pro Stylist Tip:</strong> ${data.tip}</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <button onclick="selectAndBookService('${data.recService}')" class="gold-gradient text-obsidian font-bold text-xs px-5 py-2.5 rounded-full hover:brightness-110 transition">
+              Book This Look
+            </button>
+            <button onclick="openChat('Mera face ${shapeKey} hai, kaunsa hairstyle aur beard best rahegi?')" class="px-4 py-2.5 rounded-full bg-panel border border-gold-500/35 text-gold-300 text-xs font-semibold hover:bg-gold-500/10 transition">
+              Ask AI for Custom Advice
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // RENDER BARBERS
+    // =========================================================================
+    function renderBarbers() {
+      document.getElementById("barbers-grid").innerHTML = BARBERS.map(b => `
+        <div class="bg-panel border border-zinc-800 hover:border-gold-500/40 transition rounded-2xl overflow-hidden flex flex-col">
+          <img src="${b.img}" alt="${b.name}" class="w-full h-56 object-cover" />
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <h3 class="font-serif text-lg font-bold text-white">${b.name}</h3>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gold-500/15 text-gold-300">${b.exp}</span>
+              </div>
+              <p class="text-xs text-gold-400 font-medium mt-0.5">${b.role}</p>
+              <p class="text-xs text-zinc-400 mt-2">${b.specialty}</p>
+            </div>
+            <button onclick="bookWithBarber('${b.optionVal}')" class="mt-4 w-full py-2.5 rounded-xl bg-obsidian border border-gold-500/35 text-gold-300 hover:gold-gradient hover:text-obsidian font-semibold text-xs transition">
+              Book with ${b.name.split(' ')[1] || b.name}
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function bookWithBarber(barberVal) {
+      document.getElementById("client-barber").value = barberVal;
+      openBookingModal();
+    }
+
+    // =========================================================================
+    // BOOKING MODAL & VIP PASS
+    // =========================================================================
+    function renderTimeSlots() {
+      document.getElementById("time-slots").innerHTML = TIME_SLOTS.map(t => `
+        <button type="button" onclick="pickTimeSlot('${t}')" class="py-2 px-2 rounded-xl text-xs font-semibold border transition ${selectedTimeSlot === t ? 'gold-gradient text-obsidian border-gold-400' : 'bg-obsidian text-zinc-300 border-zinc-800 hover:border-gold-500/40'}">
+          ${t}
+        </button>
+      `).join("");
+    }
+
+    function pickTimeSlot(t) {
+      selectedTimeSlot = t;
+      renderTimeSlots();
+    }
+
+    function openBookingModal() {
+      if (selectedIds.size === 0) selectedIds.add("exec-combo");
+      renderServices();
+      updateSelectionBar();
+
+      const items = SERVICES.filter(s => selectedIds.has(s.id));
+      const total = items.reduce((a, b) => a + b.price, 0);
+      document.getElementById("modal-selected-list").innerHTML = `
+        <p class="text-gold-400 font-semibold mb-1">Selected Services:</p>
+        ${items.map(i => `<div class="flex justify-between text-zinc-300"><span>• ${i.name}</span><span class="font-semibold">PKR ${i.price.toLocaleString()}</span></div>`).join("")}
+        <div class="flex justify-between text-white font-bold pt-2 mt-2 border-t border-zinc-800">
+          <span>Estimated Total</span>
+          <span class="text-gold-400">PKR ${total.toLocaleString()}</span>
+        </div>
+      `;
+
+      const dateInput = document.getElementById("client-date");
+      if (!dateInput.value) {
+        const today = new Date().toISOString().split("T")[0];
+        dateInput.value = today;
+        dateInput.min = today;
+      }
+
+      renderTimeSlots();
+      document.getElementById("booking-form-view").classList.remove("hidden");
+      document.getElementById("vip-pass-view").classList.add("hidden");
+      const modal = document.getElementById("booking-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById("booking-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function resetBookingModal() {
+      document.getElementById("booking-form-view").classList.remove("hidden");
+      document.getElementById("vip-pass-view").classList.add("hidden");
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById("client-name").value.trim();
+      const phone = document.getElementById("client-phone").value.trim();
+      const barber = document.getElementById("client-barber").value;
+      const date = document.getElementById("client-date").value;
+      const notes = document.getElementById("client-notes").value.trim();
+      const items = SERVICES.filter(s => selectedIds.has(s.id));
+      const total = items.reduce((a, b) => a + b.price, 0);
+      const code = "HE-" + Math.floor(1000 + Math.random() * 9000);
+
+      lastBookingText =
+`Assalam-o-Alaikum Hair Edge Salon (I-10)! ✂️
+*VIP Appointment Request (${code})*
+
+👤 *Client:* ${name}
+📞 *Phone:* ${phone}
+💈 *Stylist:* ${barber}
+📅 *Date:* ${date}
+⏰ *Time:* ${selectedTimeSlot}
+
+*Services:*
+${items.map(i => `• ${i.name} (PKR ${i.price.toLocaleString()})`).join("\n")}
+
+💰 *Estimated Bill:* PKR ${total.toLocaleString()}${notes ? `\n📝 *Notes:* ${notes}` : ""}
+
+Please confirm my chair slot. Shukriya!`;
+
+      const waUrl = `https://wa.me/${SALON_WHATSAPP}?text=${encodeURIComponent(lastBookingText)}`;
+      document.getElementById("pass-code").textContent = code;
+      document.getElementById("pass-wa-link").href = waUrl;
+      document.getElementById("pass-details").innerHTML = `
+        <div class="flex justify-between"><span class="text-zinc-500">Client</span><span class="font-semibold text-white">${name}</span></div>
+        <div class="flex justify-between"><span class="text-zinc-500">Stylist</span><span class="font-semibold text-white">${barber}</span></div>
+        <div class="flex justify-between"><span class="text-zinc-500">Date &amp; Time</span><span class="font-semibold text-gold-400">${date} • ${selectedTimeSlot}</span></div>
+        <div class="flex justify-between"><span class="text-zinc-500">Services</span><span class="font-semibold text-white text-right">${items.map(i => i.name).join(", ")}</span></div>
+        <div class="flex justify-between pt-2 border-t border-zinc-800"><span class="text-zinc-400 font-semibold">Est. Bill</span><span class="font-bold text-gold-400">PKR ${total.toLocaleString()}</span></div>
+      `;
+
+      document.getElementById("booking-form-view").classList.add("hidden");
+      document.getElementById("vip-pass-view").classList.remove("hidden");
+      window.open(waUrl, "_blank");
+    }
+
+    function copyBookingSummary() {
+      navigator.clipboard.writeText(lastBookingText).then(() => {
+        const fb = document.getElementById("copy-feedback");
+        fb.classList.remove("hidden");
+        setTimeout(() => fb.classList.add("hidden"), 3000);
+      });
+    }
+
+    // =========================================================================
+    // AI HAIR STYLIST CHATBOT (Wired to Vercel /api/chat + Offline Fallback)
+    // =========================================================================
+    function toggleChat() {
+      const w = document.getElementById("chat-widget");
+      if (w.classList.contains("hidden")) {
+        w.classList.remove("hidden");
+        w.classList.add("flex");
+        setTimeout(() => document.getElementById("chat-input").focus(), 100);
+      } else {
+        w.classList.add("hidden");
+        w.classList.remove("flex");
+      }
+    }
+
+    function openChat(prefillText = "") {
+      const w = document.getElementById("chat-widget");
+      w.classList.remove("hidden");
+      w.classList.add("flex");
+      if (prefillText) {
+        sendMessage(prefillText);
+      } else {
+        setTimeout(() => document.getElementById("chat-input").focus(), 100);
+      }
+    }
+
+    function sendQuickPrompt(text) {
+      sendMessage(text);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      sendMessage(text);
+    }
+
+    function appendMessage(role, text) {
+      const box = document.getElementById("chat-messages");
+      const safe = text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\n/g, "<br>");
+
+      const wrapper = document.createElement("div");
+      if (role === "user") {
+        wrapper.className = "flex justify-end";
+        wrapper.innerHTML = `<div class="gold-gradient text-obsidian font-medium rounded-2xl rounded-tr-none px-3.5 py-2.5 text-xs max-w-[82%] leading-relaxed">${safe}</div>`;
+      } else {
+        wrapper.className = "flex gap-2.5";
+        wrapper.innerHTML = `
+          <div class="w-7 h-7 shrink-0 rounded-full gold-gradient text-obsidian flex items-center justify-center text-xs"><i class="fa-solid fa-sparkles"></i></div>
+          <div class="bg-panel border border-zinc-800 rounded-2xl rounded-tl-none px-3.5 py-2.5 text-zinc-200 text-xs max-w-[85%] leading-relaxed">${safe}</div>
+        `;
+      }
+      box.appendChild(wrapper);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function showTyping() {
+      const box = document.getElementById("chat-messages");
+      const el = document.createElement("div");
+      el.id = "typing-indicator";
+      el.className = "flex gap-2.5 items-center";
+      el.innerHTML = `
+        <div class="w-7 h-7 shrink-0 rounded-full gold-gradient text-obsidian flex items-center justify-center text-xs"><i class="fa-solid fa-sparkles"></i></div>
+        <div class="bg-panel border border-zinc-800 rounded-2xl px-4 py-3 flex gap-1.5">
+          <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
+        </div>
+      `;
+      box.appendChild(el);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function hideTyping() {
+      const el = document.getElementById("typing-indicator");
+      if (el) el.remove();
+    }
+
+    // Smart Bilingual Offline Fallback (guarantees chatbot NEVER breaks even locally)
+    function offlineStylistFallback(msg) {
+      const m = msg.toLowerCase();
+      const isUrdu = /(kya|hai|hain|kaunsa|mera|mein|chahiye|batao|kitna|kitne|behtareen|shadi|dulha|kahan|kidhar)/.test(m);
+
+      if (m.includes("dulha") || m.includes("groom") || m.includes("shadi") || m.includes("barat") || m.includes("wedding")) {
+        return isUrdu
+          ? "Hamara **Royal Dulha Single-Day Package PKR 8,500** hai (haircut, beard, Janssen facial, manicure & natural HD skin prep). **3-Event VIP Package PKR 18,000** mein Mehndi, Barat aur Walima teeno cover karta hai! Book karne ke liye upar 'Book Chair' tap karein ya WhatsApp 0325-5915876 pe message karein."
+          : "Our **Royal Dulha Single-Day Package is PKR 8,500** (cut, royal beard, Janssen facial, manicure & HD natural prep) and our **3-Event Complete VIP Package is PKR 18,000** (Mehndi, Barat & Walima). Tap 'Book Chair' or message us on WhatsApp at 0325-5915876!";
+      }
+      if (m.includes("round") || m.includes("gol")) {
+        return isUrdu
+          ? "Round face ke liye **High Skin Fade + Textured Top** sab se best rehta hai—yeh chehre ko slim aur sharp look deta hai. Saath angular boxed beard rakhein! Master Ali ke saath Executive Fade + Beard (PKR 1,800) book kar lein."
+          : "For a round face, go for a **High Skin Fade with a textured quiff or faux hawk** to add height, paired with an angular boxed beard to sharpen your jawline. Book our Executive Fade + Beard Sculpt (PKR 1,800) with Master Ali!";
+      }
+      if (m.includes("oval") || m.includes("square") || m.includes("diamond") || m.includes("long") || m.includes("thin") || m.includes("hairfall")) {
+        return isUrdu
+          ? "Aap ke hair aur face structure ke hisaab se **Low/Mid Taper Fade with Textured French Crop** zabardast lagega—especially agar baal thore thin hain to messy crop volume deta hai. Salon aa kar free 2-minute consultation lein!"
+          : "A **Mid Taper Fade or Textured French Crop** adds natural volume and clean framing—great for both medium and thinner hair. Tap 'Book Chair' to reserve a 30-minute Signature Fade (PKR 1,000) with Master Ali.";
+      }
+      if (m.includes("price") || m.includes("rate") || m.includes("cost") || m.includes("kitna") || m.includes("kitne") || m.includes("fee")) {
+        return isUrdu
+          ? "Hamare popular rates:\n• **Signature Skin Fade:** PKR 1,000\n• **Executive Fade + Beard:** PKR 1,800\n• **Royal Beard Sculpt:** PKR 700\n• **Janssen Facial:** PKR 3,200 | **Hydra Facial:** PKR 4,500\n• **Royal Dulha Package:** PKR 8,500"
+          : "Here are our popular rates:\n• **Signature Skin Fade:** PKR 1,000\n• **Executive Fade + Beard:** PKR 1,800\n• **Royal Beard Sculpt:** PKR 700\n• **Janssen Facial:** PKR 3,200 | **Hydra Facial:** PKR 4,500\n• **Royal Dulha:** PKR 8,500";
+      }
+      if (m.includes("time") || m.includes("timing") || m.includes("open") || m.includes("location") || m.includes("address") || m.includes("kahan") || m.includes("kidhar")) {
+        return isUrdu
+          ? "Hair Edge Salon **Sector I-10 Markaz, Islamabad** mein hai. Timings rozana **11:00 AM se 11:00 PM** tak hain (Friday break 1:00–2:30 PM). Direct slot confirm karne ke liye **0325-5915876** par WhatsApp karein."
+          : "We're located in **Sector I-10 Markaz, Islamabad**, open daily from **11:00 AM – 11:00 PM** (Friday break 1:00–2:30 PM). Message **0325-5915876** on WhatsApp or tap 'Book Chair' for priority seating.";
+      }
+      if (m.includes("keratin") || m.includes("protein") || m.includes("facial") || m.includes("hydra")) {
+        return isUrdu
+          ? "**Pro Keratin/Protein Smoothening** PKR 4,500 hai (frizz-free smooth hair ke liye), aur **Hydra Glass-Skin Facial** bhi PKR 4,500 hai. Aap upar Services section se select kar ke slot book kar sakte hain!"
+          : "Our **Pro Keratin/Protein Smoothening** is PKR 4,500 and our **Hydra Glass-Skin Facial** is PKR 4,500 (Janssen Facial is PKR 3,200). Select it in the menu above to book your slot!";
+      }
+      return isUrdu
+        ? "Shukriya message karne ka! Aap mujh se apni **face shape ke mutabiq haircut**, **PKR rates**, **Dulha packages**, ya **I-10 timings** pooch sakte hain—ya direct appointment ke liye upar **Book Chair** button dabayein (WhatsApp: 0325-5915876)."
+        : "Thanks for reaching out! Ask me about the **best haircut for your face shape**, **service rates**, **Dulha packages**, or **timings**—or tap **Book Chair** at the top to reserve via WhatsApp (0325-5915876).";
+    }
+
+    async function sendMessage(userText) {
+      appendMessage("user", userText);
+      showTyping();
+      const sendBtn = document.getElementById("chat-send-btn");
+      sendBtn.disabled = true;
+
+      let replyText = "";
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: userText,
+            history: chatHistory.slice(-8)
+          })
+        });
+
+        if (!res.ok) throw new Error("API unavailable");
+        const data = await res.json();
+        if (!data.reply) throw new Error("Empty reply");
+
+        replyText = data.reply;
+        document.getElementById("ai-mode-badge").innerHTML =
+          '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Gemini AI Live • En &amp; Urdu';
+      } catch (err) {
+        replyText = offlineStylistFallback(userText);
+      } finally {
+        hideTyping();
+        appendMessage("assistant", replyText);
+        chatHistory.push({ role: "user", text: userText });
+        chatHistory.push({ role: "model", text: replyText });
+        sendBtn.disabled = false;
+      }
+    }
+
+    // Initialize Page
+    renderServices();
+    selectFaceShape("oval");
+    renderBarbers();
+  </script>
+</body>
+</html>
