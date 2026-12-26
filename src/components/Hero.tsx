@@ -1,9 +1,10 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import { MessageCircle, Scissors } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { heroHighlights, heroImages, salon } from "@/data/salonData";
 import { buttonClasses } from "@/lib/buttons";
 import { BookButton } from "./BookButton";
+import { HeroRazor } from "./HeroRazor";
 import { OpenNow } from "./OpenNow";
 import { Words } from "./Words";
 
@@ -11,7 +12,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative isolate overflow-hidden"
+      className="relative isolate -mt-[4.25rem] overflow-hidden pt-[4.25rem] sm:-mt-[4.75rem] sm:pt-[4.75rem]"
       aria-labelledby="hero-title"
     >
       {/* slow-drifting gold glow */}
@@ -22,7 +23,7 @@ export function Hero() {
         <div className="drift size-full rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-accent)_22%,transparent),transparent)]" />
       </div>
 
-      <div className="mx-auto grid max-w-7xl items-center gap-20 px-5 pb-24 pt-10 sm:px-8 sm:pt-14 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-12 lg:gap-10 lg:pb-16 lg:pt-10">
+      <div className="mx-auto grid max-w-7xl items-center gap-20 px-5 pb-24 pt-10 sm:px-8 sm:pt-14 lg:min-h-[calc(100svh-4.75rem)] lg:grid-cols-12 lg:gap-10 lg:pb-16 lg:pt-10">
         {/* Copy */}
         <div className="lg:col-span-7">
           <div className="animate-fade-up">
@@ -35,7 +36,7 @@ export function Hero() {
           >
             <Words text="Cut with" />
             <br />
-            <em className="text-accent">
+            <em className="text-bronze">
               <Words text="intention." start={2} />
             </em>
           </h1>
@@ -72,6 +73,11 @@ export function Hero() {
           />
 
           <div
+            aria-hidden
+            className="animate-fade-in absolute inset-0 rounded-t-[12rem] rounded-b-[2rem] shadow-lift [animation-delay:1100ms]"
+          />
+
+          <div
             style={{ "--delay": "0.25s" } as CSSProperties}
             className="unroll relative aspect-[4/5] overflow-hidden rounded-t-[12rem] rounded-b-[2rem] bg-surface"
           >
@@ -91,54 +97,8 @@ export function Hero() {
             </div>
           </div>
 
-          {/* rotating badge */}
-          <div className="animate-fade-in absolute -left-3 top-[12%] size-28 rounded-full bg-accent text-canvas shadow-2xl [animation-delay:1000ms] sm:-left-8 sm:size-32">
-            <svg
-              viewBox="0 0 100 100"
-              aria-hidden
-              className="spin-slow size-full"
-            >
-              <defs>
-                <path
-                  id="hero-badge-ring"
-                  d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"
-                />
-              </defs>
-              <text
-                fill="currentColor"
-                fontSize="8.6"
-                fontWeight="600"
-                className="uppercase"
-              >
-                <textPath
-                  href="#hero-badge-ring"
-                  textLength="236"
-                  lengthAdjust="spacing"
-                >
-                  Hair Edge · I-10 Markaz · Islamabad ·
-                </textPath>
-              </text>
-            </svg>
-            <Scissors
-              aria-hidden
-              className="absolute inset-0 m-auto size-7"
-              strokeWidth={1.75}
-            />
-          </div>
-
-          <div className="animate-fade-in absolute -bottom-10 -right-2 w-36 [animation-delay:1200ms] sm:-right-8 sm:w-44">
-            <div className="float-slow overflow-hidden rounded-2xl border-4 border-canvas shadow-2xl">
-              <div className="relative aspect-square">
-                <Image
-                  src={heroImages.inset.src}
-                  alt={heroImages.inset.alt}
-                  fill
-                  sizes="12rem"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </div>
+          {/* 3D razor, breaking out of the frame */}
+          <HeroRazor className="absolute -bottom-[14%] -left-[19%] aspect-square w-[115%] sm:-left-[30%] drop-shadow-[0_24px_22px_rgb(40_22_8/0.45)]" />
         </div>
       </div>
     </section>

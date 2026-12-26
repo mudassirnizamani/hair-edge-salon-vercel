@@ -11,10 +11,10 @@ const base =
   "group relative isolate inline-flex shrink-0 items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full font-semibold transition-[color,border-color,scale] duration-300 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-40 before:absolute before:inset-0 before:-z-10 before:translate-y-full before:transition-transform before:duration-500 before:ease-[cubic-bezier(0.2,0.7,0.2,1)] hover:before:translate-y-0";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-ink text-canvas before:bg-accent",
+  primary: "bg-ink text-canvas shadow-button before:bg-accent",
   secondary:
     "border border-ink/25 text-ink before:bg-ink hover:border-ink hover:text-canvas",
-  accent: "bg-accent text-canvas before:bg-ink",
+  accent: "bg-accent text-canvas shadow-button before:bg-ink",
   ghost: "text-ink before:bg-raised",
 };
 

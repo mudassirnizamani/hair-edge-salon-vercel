@@ -14,7 +14,7 @@ function Wordmark() {
       aria-label={`${salon.name} Salon, back to top`}
       className="flex items-baseline gap-3 rounded-md"
     >
-      <span className="font-display text-3xl tracking-tight sm:text-4xl">
+      <span className="font-display text-3xl tracking-tight">
         {first} <em className="text-accent">{rest.join(" ")}</em>
       </span>
       <span
@@ -57,10 +57,11 @@ export function Navbar() {
   const closeDrawer = () => drawerRef.current?.close();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/60 bg-canvas/75 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5">
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-full border border-raised/80 bg-raised/85 shadow-soft backdrop-blur-xl backdrop-saturate-150">
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:h-20 sm:px-8"
+        className="flex h-14 items-center justify-between gap-4 pl-5 pr-2 sm:h-16 sm:pl-7 sm:pr-3"
       >
         <Wordmark />
 
@@ -99,7 +100,7 @@ export function Navbar() {
             onClick={openDrawer}
             aria-label="Open menu"
             aria-haspopup="dialog"
-            className="inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-raised lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-surface lg:hidden"
           >
             <Menu aria-hidden className="size-6" />
           </button>
@@ -109,8 +110,9 @@ export function Navbar() {
       {/* Reading progress: fills as you scroll (CSS scroll-driven; stays empty where unsupported). */}
       <span
         aria-hidden
-        className="scroll-progress absolute inset-x-0 bottom-[-1px] h-px bg-accent"
+        className="scroll-progress absolute inset-x-8 bottom-0 h-0.5 bg-accent"
       />
+      </div>
 
       {/* Mobile drawer: a modal <dialog> gives focus trapping, Esc-to-close and an inert page for free. */}
       <dialog
@@ -119,7 +121,7 @@ export function Navbar() {
         onClick={(event) => {
           if (event.target === event.currentTarget) closeDrawer();
         }}
-        className="m-0 ml-auto h-dvh max-h-dvh w-[min(24rem,92vw)] max-w-none border-l border-line bg-canvas p-0 text-ink backdrop:bg-canvas/70 backdrop:backdrop-blur-sm open:flex open:animate-drawer open:flex-col"
+        className="m-0 ml-auto h-dvh max-h-dvh w-[min(24rem,92vw)] max-w-none border-l border-line bg-canvas p-0 text-ink backdrop:bg-ink/40 backdrop:backdrop-blur-sm open:flex open:animate-drawer open:flex-col"
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-5">
           <span className="font-display text-3xl">Menu</span>
@@ -127,7 +129,7 @@ export function Navbar() {
             type="button"
             onClick={closeDrawer}
             aria-label="Close menu"
-            className="inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-raised"
+            className="inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-surface"
           >
             <X aria-hidden className="size-6" />
           </button>

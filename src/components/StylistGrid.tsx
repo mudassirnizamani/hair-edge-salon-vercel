@@ -27,8 +27,13 @@ export function StylistGrid() {
               data-reveal
               data-fx="clip"
               style={{ "--i": index } as CSSProperties}
-              className="parallax-frame group relative aspect-[3/4] overflow-hidden rounded-3xl bg-surface"
+              className="parallax-frame relative aspect-[3/4]"
             >
+              <div
+                data-tilt
+                className="card-shadow group absolute inset-0 rounded-3xl shadow-lift"
+              >
+              <div className="absolute inset-0 overflow-hidden rounded-3xl bg-surface">
               <div className="settle absolute inset-0">
                 <Image
                   src={stylist.image}
@@ -41,10 +46,12 @@ export function StylistGrid() {
 
               <div
                 aria-hidden
-                className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/30 to-transparent"
+                className="theme-night absolute inset-0 bg-gradient-to-t from-canvas via-canvas/30 to-transparent"
               />
+              <span aria-hidden className="glare" />
+              </div>
 
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
+              <div className="theme-night lift absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
                 <div className="min-w-0">
                   <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-accent">
                     {stylist.role}
@@ -85,6 +92,7 @@ export function StylistGrid() {
                 >
                   <MessageCircle aria-hidden className="size-5" />
                 </a>
+              </div>
               </div>
             </li>
           ))}

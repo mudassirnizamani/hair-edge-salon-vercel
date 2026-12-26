@@ -88,7 +88,7 @@ export function Footer() {
     <footer
       id="contact"
       aria-labelledby="footer-title"
-      className="relative overflow-hidden border-t border-line bg-surface"
+      className="theme-night relative overflow-hidden rounded-t-[2.5rem] bg-surface sm:rounded-t-[4rem]"
     >
       <div className="mx-auto max-w-7xl px-5 pt-28 sm:px-8 sm:pt-36">
         {/* Closing call to action */}
@@ -101,7 +101,7 @@ export function Footer() {
           >
             <Words text="Your chair" />
             <br />
-            <em className="text-accent">
+            <em className="text-bronze">
               <Words text="is waiting." start={2} />
             </em>
           </h2>
@@ -112,7 +112,7 @@ export function Footer() {
             rel="noopener noreferrer"
             data-reveal
             style={{ "--i": 3 } as CSSProperties}
-            className="group relative isolate flex size-36 shrink-0 items-center justify-center overflow-hidden rounded-full bg-accent text-canvas transition-[scale] duration-500 before:absolute before:inset-0 before:-z-10 before:translate-y-full before:rounded-full before:bg-ink before:transition-transform before:duration-500 hover:scale-105 hover:before:translate-y-0 active:scale-95 sm:size-44"
+            className="group relative isolate flex size-36 shrink-0 items-center justify-center overflow-hidden rounded-full bg-accent text-canvas shadow-[inset_0_2px_0_rgb(255_255_255/0.35),inset_0_-6px_12px_rgb(90_55_20/0.45),0_24px_40px_-16px_rgb(0_0_0/0.8)] transition-[scale] duration-500 before:absolute before:inset-0 before:-z-10 before:translate-y-full before:rounded-full before:bg-ink before:transition-transform before:duration-500 hover:scale-105 hover:before:translate-y-0 active:scale-95 sm:size-44"
           >
             <span className="flex flex-col items-center gap-1.5 text-center text-sm font-semibold leading-tight">
               <MessageCircle aria-hidden className="size-7" strokeWidth={1.75} />

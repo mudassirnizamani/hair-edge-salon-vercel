@@ -30,7 +30,7 @@ Every "Book" button opens WhatsApp (`wa.me/<salon.phone.whatsapp>`) with a messa
 
 ## Design and motion
 
-Dark theme with a gold accent. The colour tokens, fonts and every animation are in **`src/app/globals.css`**; swap the values in `@theme` to retheme the whole site. There is no animation library: it is CSS plus a tiny `IntersectionObserver` (`RevealObserver`) that adds scroll reveals. Mark any element with `data-reveal` to fade it in on scroll, and add `data-fx="clip"` (photo frames) or `data-fx="words"` (headings) for the other variants. Parallax and the scroll-progress line use CSS scroll-driven animations where the browser supports them and are simply still elsewhere. All motion is switched off for visitors who prefer reduced motion.
+Light ivory theme with a bronze accent; add `theme-night` to any block to make it dark. The hero's 3D razor is built in code in `src/lib/razorScene.ts` (three.js, loaded after the page), and `data-tilt` gives a card a cursor-driven 3D tilt. The colour tokens, fonts and every animation are in **`src/app/globals.css`**; swap the values in `@theme` to retheme the whole site. There is no animation library: it is CSS plus a tiny `IntersectionObserver` (`RevealObserver`) that adds scroll reveals. Mark any element with `data-reveal` to fade it in on scroll, and add `data-fx="clip"` (photo frames) or `data-fx="words"` (headings) for the other variants. Parallax and the scroll-progress line use CSS scroll-driven animations where the browser supports them and are simply still elsewhere. All motion is switched off for visitors who prefer reduced motion.
 
 ## Structure
 

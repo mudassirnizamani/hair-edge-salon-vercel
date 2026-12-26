@@ -60,9 +60,14 @@ export function ServiceMenu() {
             <div
               data-reveal
               data-fx="clip"
-              className="parallax-frame relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-raised [--curtain:var(--color-surface)] lg:sticky lg:top-28"
+              className="parallax-frame relative aspect-[4/5] [--curtain:var(--color-surface)] lg:sticky lg:top-28"
             >
-              <div className="settle absolute inset-0">
+              <div
+                data-tilt
+                className="card-shadow group absolute inset-0 rounded-[2rem] shadow-lift"
+              >
+              <div className="absolute inset-0 overflow-hidden rounded-[2rem] bg-raised">
+              <div className="settle absolute inset-0 [perspective:1200px]">
                 {serviceCategories.map((category) => (
                   <Image
                     key={category.id}
@@ -71,25 +76,30 @@ export function ServiceMenu() {
                     fill
                     sizes="(min-width: 1024px) 40vw, 92vw"
                     className={cn(
-                      "parallax object-cover transition-[opacity,scale] duration-700 ease-out",
+                      "parallax object-cover transition-[opacity,scale,rotate] duration-700 ease-out",
                       category.id === activeId
-                        ? "scale-100 opacity-100"
-                        : "scale-110 opacity-0",
+                        ? "scale-100 opacity-100 [rotate:y_0deg]"
+                        : "scale-125 opacity-0 [rotate:y_40deg]",
                     )}
                   />
                 ))}
               </div>
               <div
                 aria-hidden
-                className="absolute inset-0 bg-gradient-to-t from-canvas/80 via-transparent to-transparent"
+                className="theme-night absolute inset-0 bg-gradient-to-t from-canvas/85 via-transparent to-transparent"
               />
-              <p
-                key={activeId}
-                aria-hidden
-                className="animate-fade-up absolute inset-x-6 bottom-6 font-display text-4xl leading-none sm:text-5xl"
-              >
-                {activeCategory.label}
-              </p>
+              <span aria-hidden className="glare" />
+              </div>
+              <div className="theme-night lift absolute inset-x-6 bottom-6">
+                <p
+                  key={activeId}
+                  aria-hidden
+                  className="animate-fade-up font-display text-4xl leading-none sm:text-5xl"
+                >
+                  {activeCategory.label}
+                </p>
+              </div>
+              </div>
             </div>
           </div>
 
@@ -151,7 +161,7 @@ export function ServiceMenu() {
                       href={bookingUrl({ serviceId: service.id })}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group relative -mx-4 flex items-center gap-5 rounded-2xl px-4 py-6 transition-colors duration-300 hover:bg-raised focus-visible:bg-raised"
+                      className="group relative -mx-4 flex items-center gap-5 rounded-2xl px-4 py-6 transition-[background-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:bg-raised hover:shadow-soft focus-visible:bg-raised"
                     >
                       <span
                         aria-hidden

@@ -31,26 +31,37 @@ export function LookbookGallery() {
         </div>
 
         {/* The middle column drops down on desktop for an editorial, staggered rhythm. */}
-        <ul className="mt-16 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 lg:gap-6 lg:pb-14">
+        <ul className="mt-16 grid grid-cols-2 gap-3 [perspective:1400px] sm:gap-5 lg:grid-cols-3 lg:gap-6 lg:pb-14">
           {lookbook.map((item, index) => (
             <li
               key={item.id}
               data-reveal
               data-fx="clip"
               style={{ "--i": index % 3 } as CSSProperties}
-              className="parallax-frame relative aspect-[4/5] overflow-hidden rounded-2xl bg-raised [--curtain:var(--color-surface)] lg:[&:nth-child(3n+2)]:translate-y-14"
+              className="parallax-frame swing relative aspect-[4/5] [--curtain:var(--color-surface)] lg:[&:nth-child(3n+2)]:translate-y-14"
             >
-              <figure tabIndex={0} className="group absolute inset-0">
-                <div className="settle absolute inset-0">
-                  <Image
-                    src={item.image}
-                    alt={item.alt}
-                    fill
-                    sizes="(min-width: 1024px) 30vw, 48vw"
-                    className="parallax object-cover transition-[scale] duration-700 ease-out group-hover:scale-105 group-focus-visible:scale-105"
+              <figure
+                data-tilt
+                tabIndex={0}
+                className="card-shadow group absolute inset-0 rounded-2xl shadow-lift"
+              >
+                <div className="absolute inset-0 overflow-hidden rounded-2xl bg-raised">
+                  <div className="settle absolute inset-0">
+                    <Image
+                      src={item.image}
+                      alt={item.alt}
+                      fill
+                      sizes="(min-width: 1024px) 30vw, 48vw"
+                      className="parallax object-cover transition-[scale] duration-700 ease-out group-hover:scale-105 group-focus-visible:scale-105"
+                    />
+                  </div>
+                  <div
+                    aria-hidden
+                    className="theme-night absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-canvas/95 via-canvas/55 to-transparent transition-opacity duration-500 can-hover:opacity-0 can-hover:group-hover:opacity-100 can-hover:group-focus-visible:opacity-100"
                   />
+                  <span aria-hidden className="glare" />
                 </div>
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-canvas/95 via-canvas/60 to-transparent p-4 pt-24 transition-[opacity,translate] duration-500 sm:p-6 sm:pt-28 can-hover:translate-y-3 can-hover:opacity-0 can-hover:group-hover:translate-y-0 can-hover:group-hover:opacity-100 can-hover:group-focus-visible:translate-y-0 can-hover:group-focus-visible:opacity-100">
+                <figcaption className="theme-night lift absolute inset-x-0 bottom-0 p-4 transition-[opacity,translate] duration-500 sm:p-6 can-hover:translate-y-3 can-hover:opacity-0 can-hover:group-hover:translate-y-0 can-hover:group-hover:opacity-100 can-hover:group-focus-visible:translate-y-0 can-hover:group-focus-visible:opacity-100">
                   <span className="block text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-accent">
                     {item.category}
                   </span>

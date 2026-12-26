@@ -7,6 +7,7 @@ import { RevealObserver } from "@/components/RevealObserver";
 import { ServiceMenu } from "@/components/ServiceMenu";
 import { StylistGrid } from "@/components/StylistGrid";
 import { TestimonialsAndFaq } from "@/components/TestimonialsAndFaq";
+import { TiltObserver } from "@/components/TiltObserver";
 import { salon, weeklyHours } from "@/data/salonData";
 
 const DAY_NAMES = [
@@ -61,6 +62,7 @@ export default function Home() {
       </main>
       <Footer />
       <RevealObserver />
+      <TiltObserver />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

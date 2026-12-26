@@ -47,7 +47,10 @@ export function TestimonialsAndFaq() {
               data-reveal
               style={{ "--i": index } as CSSProperties}
             >
-              <figure className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface p-8 transition-[translate,border-color] duration-500 hover:-translate-y-1.5 hover:border-accent/40">
+              <figure
+                data-tilt
+                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-raised bg-raised p-8 shadow-soft hover:shadow-lift"
+              >
                 <Quote
                   aria-hidden
                   className="absolute -right-3 -top-3 size-28 rotate-6 fill-accent/10 text-transparent transition-transform duration-700 group-hover:rotate-0 group-hover:scale-110"

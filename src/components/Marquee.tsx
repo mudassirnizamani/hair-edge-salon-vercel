@@ -1,12 +1,11 @@
 import { marqueeItems } from "@/data/salonData";
 import { cn } from "@/lib/cn";
 
-/** One endless row; the track holds two copies so the -50% loop is seamless. */
-function Row({ reverse = false, offset = 0 }: { reverse?: boolean; offset?: number }) {
-  const items = [...marqueeItems.slice(offset), ...marqueeItems.slice(0, offset)];
-  const copy = (
+/** The track holds two copies so the -50% loop is seamless. */
+function Copy() {
+  return (
     <ul className="flex shrink-0 items-center">
-      {items.map((item, index) => (
+      {marqueeItems.map((item, index) => (
         <li
           key={item}
           className={cn(
@@ -22,29 +21,16 @@ function Row({ reverse = false, offset = 0 }: { reverse?: boolean; offset?: numb
       ))}
     </ul>
   );
-
-  return (
-    <div className="overflow-hidden">
-      <div
-        data-reverse={reverse || undefined}
-        className="marquee-track flex w-max"
-      >
-        {copy}
-        {copy}
-      </div>
-    </div>
-  );
 }
 
 /** Decorative scrolling ribbon of what we do. Hidden from assistive tech (it only repeats the menu). */
 export function Marquee() {
   return (
-    <div
-      aria-hidden
-      className="space-y-2 border-y border-line py-8 sm:space-y-4 sm:py-12"
-    >
-      <Row />
-      <Row reverse offset={3} />
+    <div aria-hidden className="overflow-hidden border-y border-line py-8 sm:py-10">
+      <div className="marquee-track flex w-max">
+        <Copy />
+        <Copy />
+      </div>
     </div>
   );
 }

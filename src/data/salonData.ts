@@ -386,10 +386,6 @@ export const heroImages = {
     src: photo("1567894340315-735d7c361db0", 1400),
     alt: "A barber carefully styling a client's textured fade",
   },
-  inset: {
-    src: photo("1585747860715-2ba37e788b70", 700),
-    alt: "Barber chair in front of a mirror in a warmly lit salon",
-  },
 } as const;
 
 /* -------------------------------------------------------------------------- */

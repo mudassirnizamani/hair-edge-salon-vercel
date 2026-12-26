@@ -4,7 +4,7 @@ import { Words } from "./Words";
 interface SectionHeadingProps {
   eyebrow: string;
   title: string;
-  /** Trailing words of the title to set in gold italics, e.g. "pricing". */
+  /** Words within the title to set in bronze italics, e.g. "pricing". */
   emphasis?: string;
   description?: string;
   align?: "left" | "center";
@@ -21,8 +21,11 @@ export function SectionHeading({
   className,
   id,
 }: SectionHeadingProps) {
-  const plain = emphasis ? title.slice(0, title.lastIndexOf(emphasis)).trimEnd() : title;
-  const plainCount = plain ? plain.split(" ").length : 0;
+  const at = emphasis ? title.lastIndexOf(emphasis) : -1;
+  const plain = at >= 0 ? title.slice(0, at).trimEnd() : title;
+  const rest = emphasis && at >= 0 ? title.slice(at + emphasis.length).trimStart() : "";
+  const count = (text: string) => (text ? text.split(" ").length : 0);
+  const plainCount = count(plain);
 
   return (
     <div
@@ -51,9 +54,15 @@ export function SectionHeading({
         {emphasis ? (
           <>
             {plain ? " " : null}
-            <em className="text-accent">
+            <em className="text-bronze">
               <Words text={emphasis} start={plainCount} />
             </em>
+          </>
+        ) : null}
+        {rest ? (
+          <>
+            {" "}
+            <Words text={rest} start={plainCount + count(emphasis ?? "")} />
           </>
         ) : null}
       </h2>
